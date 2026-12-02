@@ -2,11 +2,13 @@
 /**
  * Public API
  *   GET  /api/public?action=state[&uid=123]   live giveaway state (polled by the site)
+ *   GET  /api/public?action=history[&filter&q&page&uid]   all-time results (finished giveaways)
  *   POST /api/public?action=enter             {game_uid, game_name, email, website(honeypot)}
  */
 const { q, one, scalar, env } = require('../lib/db');
 const { handler, sendJson, fail, query, body, clientIp, rateLimited, rateHit, now } = require('../lib/http');
 const G = require('../lib/giveaway');
+const History = require('../lib/history');
 
 module.exports = handler(async (req, res) => {
   await G.runDueSchedule();
@@ -51,6 +53,12 @@ module.exports = handler(async (req, res) => {
         : { entered: false };
     }
     return sendJson(res, 200, { ok: true, server_time: now(), giveaway: G.publicGiveaway(g), entries, winners, wheel, me });
+  }
+
+  if (action === 'history' && req.method === 'GET') {
+    const g = await G.currentGiveaway();
+    const data = await History.load(g ? g.id + ':' + g.status : 'none');
+    return sendJson(res, 200, { ok: true, ...History.view(data, { filter: params.filter, search: params.q, page: params.page, uid: params.uid }) });
   }
 
   if (action === 'enter' && req.method === 'POST') {

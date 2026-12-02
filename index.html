@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/app.css?v=6">
+  <link rel="stylesheet" href="assets/css/app.css?v=7">
 </head>
 <body>
   <header class="topbar" id="topbar">
@@ -28,6 +28,7 @@
     <nav class="topnav" aria-label="Sections">
       <a href="#enter">Enter</a>
       <a href="#live">Live draw</a>
+      <a href="#history">History</a>
       <a href="#gallery">Gallery</a>
       <a href="#profile">Profile</a>
       <a href="#faq">FAQ</a>
@@ -161,6 +162,51 @@
       </div>
     </section>
 
+    <!-- ============ HISTORY ============ -->
+    <section class="section history" id="history" style="padding-top:0;">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">All time</span>
+          <h2 class="display">Reward <em style="font-style:normal;color:var(--gold)">history</em></h2>
+          <p>Every player from past giveaways: what they joined, what they won and their total earnings.</p>
+        </div>
+
+        <div class="hstats" id="hStats">
+          <div class="stat gold"><span class="eyebrow">Total rewarded</span><b id="hPaid">—</b></div>
+          <div class="stat"><span class="eyebrow">Giveaways</span><b id="hGames">—</b></div>
+          <div class="stat"><span class="eyebrow">Players</span><b id="hPlayers">—</b></div>
+          <div class="stat"><span class="eyebrow">Rewards won</span><b id="hRewards">—</b></div>
+        </div>
+
+        <ol class="podium" id="hPodium" aria-label="Top earners" hidden></ol>
+        <div class="hme" id="hMe" hidden></div>
+
+        <div class="card hboard">
+          <div class="htools">
+            <div class="input-icon hsearch">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+              <input class="input" id="hSearch" type="search" placeholder="Search name or full UID" maxlength="40" autocomplete="off" aria-label="Search players by name or full UID">
+            </div>
+            <div class="seg hfilters" id="hFilters" role="group" aria-label="Filter players">
+              <button type="button" data-filter="all" aria-pressed="true">All <i></i></button>
+              <button type="button" data-filter="winners" aria-pressed="false">Winners <i></i></button>
+              <button type="button" data-filter="multi" aria-pressed="false">Multi-winners <i></i></button>
+              <button type="button" data-filter="comeback" aria-pressed="false">Comebacks <i></i></button>
+              <button type="button" data-filter="waiting" aria-pressed="false">Yet to win <i></i></button>
+            </div>
+          </div>
+          <ul class="hlist" id="hList" aria-live="polite"><li class="empty">Loading history…</li></ul>
+          <div class="hfoot">
+            <span class="faint" id="hCount"></span>
+            <span class="spacer"></span>
+            <button class="btn sm ghost" type="button" id="hPrev" hidden>‹ Previous</button>
+            <button class="btn sm ghost" type="button" id="hNext" hidden>Next ›</button>
+          </div>
+        </div>
+        <p class="hint hnote">Results from finished giveaways. UIDs are partly hidden for privacy.</p>
+      </div>
+    </section>
+
     <!-- ============ PROFILE ============ -->
     <section class="section" id="profile" style="padding-top:0;">
       <div class="wrap profile-grid">
@@ -262,5 +308,6 @@
   <script src="assets/js/ui.js?v=3"></script>
   <script src="assets/js/public.js?v=4"></script>
   <script src="assets/js/gallery.js?v=3" defer></script>
+  <script src="assets/js/history.js?v=1" defer></script>
 </body>
 </html>

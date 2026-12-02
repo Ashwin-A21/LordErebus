@@ -12,7 +12,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const G = 'assets/gallery/';
-  const V = '?v=3'; // bump when media files are replaced, so browsers don't show cached old versions
+  const V = '?v=4'; // bump when media files are replaced, so browsers don't show cached old versions
   const UID = '1747454789';
 
   /* ---------------- media ---------------- */

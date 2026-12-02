@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/app.css?v=7">
+  <link rel="stylesheet" href="assets/css/app.css?v=10">
 </head>
 <body>
   <header class="topbar" id="topbar">
@@ -29,6 +29,7 @@
       <a href="#enter">Enter</a>
       <a href="#live">Live draw</a>
       <a href="#history">History</a>
+      <a href="#proofs">Proofs</a>
       <a href="#gallery">Gallery</a>
       <a href="#profile">Profile</a>
       <a href="#faq">FAQ</a>
@@ -207,6 +208,49 @@
       </div>
     </section>
 
+    <!-- ============ PROOFS ============ -->
+    <section class="section" id="proofs" style="padding-top:0;">
+      <div class="wrap section-head">
+        <span class="eyebrow">Beyond the wheel</span>
+        <h2 class="display">Giveaway <em style="font-style:normal;color:var(--red)">proofs</em></h2>
+        <p>Just a few of the many giveaways done in-game and beyond this site. Redeem codes are hidden. Swipe, or tap a picture to view it full size.</p>
+      </div>
+      <div class="carousel" id="proofCarousel" role="region" aria-roledescription="carousel" aria-label="Giveaway proofs">
+        <div class="ctrack" id="proofTrack">
+            <figure class="proof">
+              <button type="button" data-proof aria-label="View proof: Zx#adi, Redeem code received"><img src="assets/proofs/proof-1.jpg?v=1" alt="In-game chat: Zx#adi thanks Lord Erebus for the redeem code" width="1338" height="645" loading="lazy"></button>
+              <figcaption><b>Zx#adi</b><span class="badge gold">Redeem code received</span></figcaption>
+            </figure>
+            <figure class="proof">
+              <button type="button" data-proof aria-label="View proof: PRIME?DEATH, Weekly redeem code"><img src="assets/proofs/proof-2.jpg?v=1" alt="In-game chat: weekly redeem code sent to PRIME?DEATH, code hidden" width="1338" height="645" loading="lazy"></button>
+              <figcaption><b>PRIME?DEATH</b><span class="badge gold">Weekly redeem code</span></figcaption>
+            </figure>
+            <figure class="proof">
+              <button type="button" data-proof aria-label="View proof: MR_NOBODY, Weekly membership code"><img src="assets/proofs/proof-3.jpg?v=1" alt="In-game team chat: weekly membership redeem code sent to MR_NOBODY, code hidden" width="1338" height="645" loading="lazy"></button>
+              <figcaption><b>MR_NOBODY</b><span class="badge gold">Weekly membership code</span></figcaption>
+            </figure>
+            <figure class="proof">
+              <button type="button" data-proof aria-label="View proof: NnjxoXVoid, ₹160 weekly received"><img src="assets/proofs/proof-4.jpg?v=1" alt="In-game team chat: NnjxoXVoid confirms receiving the ₹160 weekly" width="1338" height="645" loading="lazy"></button>
+              <figcaption><b>NnjxoXVoid</b><span class="badge gold">₹160 weekly received</span></figcaption>
+            </figure>
+            <figure class="proof">
+              <button type="button" data-proof aria-label="View proof: AtlesWiLRise, Monthly redeem code"><img src="assets/proofs/proof-5.jpg?v=1" alt="In-game gift screen for AtlesWiLRise with a monthly redeem code, code hidden" width="960" height="592" loading="lazy"></button>
+              <figcaption><b>AtlesWiLRise</b><span class="badge gold">Monthly redeem code</span></figcaption>
+            </figure>
+            <div class="proof pmore">
+              <b class="display">And many <em>more</em></b>
+              <p>Giveaways keep dropping on YouTube and in-game.</p>
+              <a class="btn primary" href="https://www.youtube.com/@LordErebus-Official" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+            </div>
+        </div>
+        <div class="cnav">
+          <button class="icon-btn" type="button" id="proofPrev" aria-label="Previous proof">‹</button>
+          <div class="cdots" id="proofDots"></div>
+          <button class="icon-btn" type="button" id="proofNext" aria-label="Next proof">›</button>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ PROFILE ============ -->
     <section class="section" id="profile" style="padding-top:0;">
       <div class="wrap profile-grid">
@@ -309,5 +353,6 @@
   <script src="assets/js/public.js?v=4"></script>
   <script src="assets/js/gallery.js?v=3" defer></script>
   <script src="assets/js/history.js?v=1" defer></script>
+  <script src="assets/js/proofs.js?v=2" defer></script>
 </body>
 </html>
